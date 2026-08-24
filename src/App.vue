@@ -1,32 +1,19 @@
 <template>
-  <div id="app">
-    {{ msg }}
-    vite config for vue project
-  </div>
+  {{ msg }}
 </template>
 
-<script lang="ts">
-  import { defineComponent } from 'vue';
+<script lang="ts" setup>
+import { ref, onMounted } from 'vue';
 
-  const App = defineComponent({
-    data() {
-      return {
-        msg: 'hello world',
-      };
-    },
-    mounted() {
-      console.log(this.msg);
-      // console.log('>>> this.$route', this.$route);
-      // console.log('>>> this.$store', this.$store);
-      // console.log('>>> this.$axios', this.$axios);
-    },
-  });
+const msg = ref('Hello Vue3');
 
-  export default App;
+onMounted(() => {
+  console.log(msg.value);
+});
 </script>
 
-<style lang="less">
-  #app {
-    font-size: 30px;
-  }
+<style lang="scss">
+#app {
+  font-size: 30px;
+}
 </style>

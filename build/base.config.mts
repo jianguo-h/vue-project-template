@@ -1,10 +1,14 @@
 import { UserConfig } from 'vite';
 import viteVue from '@vitejs/plugin-vue';
 import path from 'path';
+import tailwindcss from '@tailwindcss/vite';
+
+const projectRoot = path.resolve(import.meta.dirname, '../');
 
 const baseConfig: UserConfig = {
   base: '/',
-  envPrefix: ['NODE_ENV', 'VUE_'],
+  envDir: path.resolve(projectRoot, 'envs'),
+  envPrefix: ['VITE_', 'VUE_APP_'],
   resolve: {
     extensions: [
       '.js',
@@ -22,10 +26,10 @@ const baseConfig: UserConfig = {
       '.vue',
     ],
     alias: {
-      '@src': path.resolve(__dirname, '../src'),
+      '@': projectRoot,
     },
   },
-  plugins: [viteVue()],
+  plugins: [viteVue(), tailwindcss()],
 };
 
 export default baseConfig;

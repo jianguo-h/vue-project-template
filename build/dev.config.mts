@@ -1,30 +1,40 @@
-import type { UserConfig } from 'vite';
 import baseConfig from './base.config.mts';
-import mergeWith from 'lodash-es/mergeWith';
+import { defineConfig, UserConfig, mergeConfig, ProxyOptions } from 'vite';
 import { checker } from 'vite-plugin-checker';
+import { loadAllEnvs, NodeEnv } from './helper.mts';
 
-const devConfig: UserConfig = mergeWith<UserConfig, UserConfig, UserConfig>(
-  {},
-  baseConfig,
-  {
-    mode: 'development',
+export default defineConfig((config) => {
+  const env = loadAllEnvs(
+    NodeEnv.DEVELOPMENT,
+    config.mode,
+    baseConfig.envDir ?? '',
+    baseConfig.envPrefix,
+  );
+
+  const proxy: Record<string, string | ProxyOptions> = {};
+  if (env.VUE_APP_API_BASE && env.VITE_DEV_PROXY_TARGET) {
+    proxy[env.VUE_APP_API_BASE] = {
+      target: env.VITE_DEV_PROXY_TARGET,
+      changeOrigin: true,
+    };
+  }
+
+  const devConfig: UserConfig = {
     plugins: [
       checker({
         typescript: true,
         overlay: true,
+        vueTsc: true,
       }),
     ],
     server: {
       hmr: true,
       open: true,
       host: true,
+      port: Number(env.VITE_DEV_SERVER_PORT ?? 5000),
+      proxy,
     },
-  },
-  (objValue, srcValue) => {
-    if (Array.isArray(objValue)) {
-      return objValue.concat(srcValue);
-    }
-  },
-);
+  };
 
-export default devConfig;
+  return mergeConfig(baseConfig, devConfig);
+});
