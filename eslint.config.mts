@@ -95,7 +95,7 @@ export default defineConfig(
   },
   {
     files: ['src/**/*.{js,jsx,ts,tsx,cjs,cjsx,cts,ctsx,mjs,mjsx,mts,mtsx}'],
-    ignores: ['src/types/**', 'src/api/**'],
+    ignores: ['src/types/**', 'src/apis/**'],
     rules: {
       'max-lines': ['error', { max: 350, skipBlankLines: true, skipComments: true }],
       'max-lines-per-function': [

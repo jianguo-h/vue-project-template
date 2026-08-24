@@ -46,8 +46,8 @@ Pre-commit hooks run lint-staged (eslint --fix, prettier, stylelint). Commit mes
 
 - `src/index.ts` - SPA app bootstrap
 - `src/router/` - Route definitions and route names
-- `src/api/core/request.ts` - Axios instance and `wrapRequest()`
-- `src/api/<domain>/` - Per-domain API modules
+- `src/apis/core/request.ts` - Axios instance and `wrapRequest()`
+- `src/apis/<domain>/` - Per-domain API modules
 - `src/types/` - Interfaces/enums by domain
 - `src/utils/` - Pure utility functions
 - `src/styles/` - Tailwind, SCSS entry, and base styles
@@ -56,7 +56,6 @@ Pre-commit hooks run lint-staged (eslint --fix, prettier, stylelint). Commit mes
 
 ### API response format
 
-- Backend returns `IBackendApiResponse<T>` with `apiResponseMsg.header.code === 'ok'` for success.
 - Check `res.success` before accessing `res.data`. Do not rely solely on try/catch; the response interceptor handles errors and shows toast notifications.
 
 ## Testing
@@ -64,12 +63,12 @@ Pre-commit hooks run lint-staged (eslint --fix, prettier, stylelint). Commit mes
 - Tests live in `tests/` and mirror `src/` structure. Uses vitest + happy-dom + @vue/test-utils.
 - Setup lives in `tests/setup.ts`
 - Coverage uses `@vitest/coverage-v8`, thresholds 70%.
-- Coverage excludes `App.vue`, `api/`, `types/`, `styles/`, `**/*main.ts`, `**/*types.ts`, `**/*index.ts`, `**/*.d.ts`, and test files.
+- Coverage excludes `App.vue`, `apis/`, `types/`, `styles/`, `**/*main.ts`, `**/*types.ts`, `**/*index.ts`, `**/*.d.ts`, and test files.
 
 ### Testing patterns
 
 - **Blackbox**: Test from the user's perspective. Use VTU methods (`find`, `trigger`, `setValue`, etc.) and avoid asserting internal state.
-- **Mock API**: `vi.mock('@/api/<domain>')` at module level. Use `{ success: true as const }` for WrapRequestResponse narrowing.
+- **Mock API**: `vi.mock('@/apis/<domain>')` at module level. Use `{ success: true as const }` for WrapRequestResponse narrowing.
 - **`defineModel`**: Always pass model value as prop in tests (parent is source of truth).
 - **Entry files**: Prefer testing extracted helpers/components instead of `main.ts` bootstrap wiring.
 
@@ -78,12 +77,12 @@ Pre-commit hooks run lint-staged (eslint --fix, prettier, stylelint). Commit mes
 TypeScript strict mode, ESLint naming conventions, and Prettier formatting are enforced by linters.
 
 - `any` is error level (`@typescript-eslint/no-explicit-any`). Avoid it.
-- Interfaces: `StrictPascalCase` with `I` prefix (e.g. `IBackendApiResponse`)
+- Interfaces: `StrictPascalCase` with `I` prefix.
 - Enums: `const enum`, `UPPER_CASE` or `StrictPascalCase` members
 - Naming: `strictCamelCase`, `snake_case`, `StrictPascalCase`, or `UPPER_CASE` (leading `_` allowed, trailing `_` forbidden)
 - Type imports: use `import { IFoo }` (no `type` keyword)
 - Equality: `===` only (`eqeqeq: error`), curly braces required for all blocks
-- File size: `max-lines: 350`, `max-lines-per-function: 80` for all `src/` files (excluding `*.vue`, `src/types/`, and `src/api/`)
+- File size: `max-lines: 350`, `max-lines-per-function: 80` for all `src/` files (excluding `*.vue`, `src/types/`, and `src/apis/`)
 - `<script setup lang="ts">` always; scoped styles `<style lang="scss" scoped>`
 - Commit messages: Conventional Commits, max 150 chars for header and body lines
 

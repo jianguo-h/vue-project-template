@@ -68,7 +68,7 @@ cp -r dist/ /nginx/html/
 
 ### Docker
 
-The example below builds the **SPA** target. To build the single-spa micro-frontend instead, replace `pnpm build` with `pnpm build-single-spa` and set `VUE_APP_SINGLE_SPA=true`.
+The example below builds the **SPA** target. To build the single-spa micro-frontend instead, replace `pnpm build`.
 
 ```dockerfile
 FROM node:lts-alpine AS builder
